@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overtime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--c:#c8f560;--ink:#0e1211;--up:#181e1c;--line:#2b3431;--text:#eef2ec;--dim:#98a59f}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);color:var(--text);font:16px/1.45 Archivo,system-ui,sans-serif;scrollbar-color:var(--line) var(--ink)}
+body{min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.wrap{max-width:1320px;margin:auto;padding:0 28px}
+header{display:flex;align-items:center;gap:24px;height:72px}
+.logo{font-weight:900;font-stretch:125%;font-size:22px;letter-spacing:-.03em;background:none;border:0;padding:4px 0}
+.logo i{display:inline-block;width:.62em;height:.62em;margin:0 .03em;border-radius:50%;background:var(--c);transition:background .3s}
+#q{margin-left:auto;width:min(270px,44vw);background:var(--up);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+#q::placeholder{color:var(--dim)}
+
+.hero{position:relative;height:min(46vh,400px);min-height:290px;border-radius:20px;overflow:hidden;background:#050707;display:flex;align-items:flex-end;isolation:isolate}
+.hero img{position:absolute;z-index:-2;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:50% 12%}
+.hero img.in{animation:in .35s ease-out}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#050707 28%,transparent 75%)}
+.hero>div{padding:34px 38px;max-width:620px}
+.hero h1{font-size:clamp(38px,5.6vw,76px);line-height:.92;font-weight:900;font-stretch:118%;letter-spacing:-.035em;text-wrap:balance}
+.hero p{color:#c3ccc7;margin:14px 0 22px;max-width:42ch}
+.go{background:var(--c);color:#0b0e0d;border:0;border-radius:11px;padding:12px 26px;font-weight:800;font-size:17px;transition:background .3s}
+.go:hover{filter:brightness(1.12)}
+@keyframes in{from{opacity:.4;transform:translateX(18px)}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:6px;overflow-x:auto;padding:16px 28px;margin:6px -28px 0;scrollbar-width:none}
+nav button{flex:none;background:none;border:0;border-radius:9px;padding:8px 14px;font-weight:650;color:var(--dim)}
+nav button:hover{color:var(--text)}
+nav button[aria-pressed=true]{background:var(--k);color:#0b0e0d}
+
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 16px;padding:8px 0 56px}
+.t{align-self:start;min-width:0;width:100%;background:none;border:0;padding:0;text-align:left;border-radius:14px;text-decoration:none;color:inherit;display:block}
+.pic{display:flex;align-items:flex-end;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--up);position:relative;box-shadow:0 0 0 0 var(--k);transition:transform .16s,box-shadow .16s}
+.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pic b{padding:12px 14px;font-weight:900;font-stretch:120%;font-size:23px;line-height:1;letter-spacing:-.03em;color:var(--k)}
+.t:hover .pic,.t:focus-visible .pic{transform:translateY(-4px);box-shadow:0 0 0 3px var(--k)}
+.t:focus-visible{outline:0}
+.n{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-top:10px}
+.n span:first-child{color:var(--text);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n span+span{color:var(--dim);font-weight:450;white-space:nowrap}
+#none{color:var(--dim);padding:30px 0 80px}
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding:20px 0 34px}
+
+#play{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;min-height:0}
+#stage iframe{outline:0;position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--ink)}
+.bar strong{margin:0 auto 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar button,.bar a{background:var(--up);color:var(--text);border:0;border-radius:9px;padding:8px 14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.bar button:hover,.bar a:hover{background:var(--line)}
+.bar #full{background:var(--c);color:#0b0e0d}
+#play:fullscreen .bar{display:none}
+@media(max-width:640px){.wrap{padding:0 16px}nav{margin:6px -16px 0;padding:14px 16px}.hero>div{padding:22px}#grid{grid-template-columns:1fr 1fr;gap:16px 12px}#reload{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="home">
+  <header>
+    <button class="logo" id="logo" aria-label="Overtime, show all games"><i></i>vertime</button>
+    <input id="q" type="search" placeholder="Search games  ( / )" aria-label="Search games">
+  </header>
+  <section class="hero" aria-label="Selected game">
+    <img id="hi" alt="">
+    <div><h1 id="ht"></h1><p id="hd"></p><button class="go" id="hp">Play</button></div>
+  </section>
+  <nav id="nav" aria-label="Game types"></nav>
+  <main id="grid"></main>
+  <p id="none" hidden>No games match that. Try a shorter word.</p>
+  <footer>No ads, no sign-ups. Tiles marked Official open the real game’s own site.</footer>
+</div>
+<section id="play" hidden aria-label="Game player">
+  <div id="stage"></div>
+  <div class="bar"><button id="back">← Games</button><strong id="pt"></strong>
+  <button id="reload">Restart</button><a id="tab" target="_blank" rel="noopener">New tab ↗</a><button id="full">Fullscreen</button></div>
+</section>
+<script>
+const CATS={mine:['My game','#c8f560'],ultra:['ULTRAKILL','#ff5a45'],gta:['GTA','#ffb648'],gd:['Geometry Dash','#5ce1ff'],race:['Racing','#ff8a3d'],granny:['Granny','#d9c7a0'],fnf:['FNF','#ff6fb5'],soccer:['Soccer','#6ee787'],hoops:['Basketball','#ffa25c'],extra:['Extras','#a9b4ff']};
+// To add a game: [id, name, type, address, cover image, short description]. Add 'link' at the end to open a web page in a new tab instead.
+const L=id=>'games/'+id+'/index.html',I=id=>'img/'+id+'.jpg';
+const O='https://www.onlinegames.io/games/',OC='https://cloud.onlinegames.io/games/',GD=id=>'https://html5.gamedistribution.com/'+id+'/?gd_sdk_referrer_url='+encodeURIComponent(location.href.split('#')[0]);
+const GAMES=[
+['cold-entry','Cold Entry','mine',L('cold-entry'),'img/cold-entry.png','Stack up, breach and clear, or go online: free for all and team deathmatch with quick match or a private code. Made by the owner of this site.'],
+['uk-demo','ULTRAKILL Demo','ultra','https://itch.io/embed-upload/19611552?color=0e1312',I('ultrakill'),'The opening chapter in your browser. Fan port by Cake Logic, game by Hakita and New Blood.'],
+['bstars','Basketball Stars','hoops',GD('69d78d071f704fa183d75b4114ae40ec'),I('bstars'),'One on one with steals, blocks and dunks. 1 or 2 players.'],
+['madalin','Madalin Stunt Cars 2','race','https://www.madalingames.com/madalingames/wp-content/uploads/games/webgl/M/MSC2-WEBGL/index.html',I('madalin'),'Supercars, huge ramps and loops. Drive anywhere.'],
+['gta-sim','GTA Simulator','gta',O+'2023/unity2/gta-simulator/index.html',I('gta-sim'),'Open city, cars and guns in 3D. A fan-style game, not Rockstar’s.'],
+['stick-gta','Stickman GTA City','gta',OC+'2024/unity3/stickman-gta-city/index-og.html',I('stick-gta'),'Steal cars and cause chaos as a stickman.'],
+['gd-fn','Geometry Dash FreezeNova','gd',O+'2023/q2/geometry-dash-freezenova/index.html',I('gd-fn'),'Jump the spikes to the beat. FreezeNova’s take on the original.'],
+['drift','Drift Hunters Pro','race',O+'2023/unity/drift-hunters-pro/index.html',I('drift'),'Pick a car and slide it round the track.'],
+['hexgl','HexGL','race',L('hexgl'),I('hexgl'),'Futuristic hover racing at silly speeds. By Thibaut Despoulain.'],
+['highway','Highway Racer Pro','race',O+'2024/unity/highway-racer-pro/index.html',I('highway'),'Weave through traffic flat out.'],
+['fnf3d','FNF Funk 3D','fnf',O+'2022/unity/fnf-funk-3d/index.html',I('fnf3d'),'Hit the arrows on time in a 3D rap battle. A fan game.'],
+['pens','Penalty Shooters 2','soccer',GD('571b9df027e449f78e3869ba19658754'),I('pens'),'Pick a team, take the kicks and save them too.'],
+['headsoc','Head Soccer 2022','soccer',O+'2023/construct/280/head-soccer-2022/index.html',I('headsoc'),'Big heads, small goals. 1 or 2 players.'],
+['fking','Football King','soccer',O+'2024/construct/226/football-king/index.html',I('fking'),'Quick side-on soccer for 1 or 2 players.'],
+['frvr','Basketball FRVR','hoops','https://basketball.frvr.com/',I('frvr'),'Swipe to shoot and keep the streak alive.'],
+['gd-real','Geometry Dash','gd','https://www.geometrydash.com/','https://www.geometrydash.com/assets/og-image.png','The official free browser demo, on its maker’s site.','link'],
+['fnf-real','Friday Night Funkin’','fnf','https://www.newgrounds.com/portal/view/770371','','The real game, free on Newgrounds.','link'],
+['ultrakill','ULTRAKILL (full game)','ultra','https://store.steampowered.com/app/1229490/ULTRAKILL/','','Like the demo? Buy the full game on Steam. It needs a PC.','link'],
+['redline','Redline','ultra',L('redline'),I('redline'),'Dash, blast and stay close. Blood is fuel, so backing off gets you killed.'],
+['hotwire','Hotwire','extra',L('hotwire'),I('hotwire'),'Steal any car in the city, run packages for cash and shake off the cops.'],
+['cube','Cube Rush','extra',L('cube'),I('cube'),'One button, a lot of spikes and a beat to jump to.'],
+['night','Night Lap','extra',L('night'),I('night'),'Flat out at sunset, weaving through traffic to beat the clock.'],
+['nana','Nana','granny',L('nana'),I('nana'),'Find three keys and get out of the house. She hears you run.'],
+['beat','Beat Down','extra',L('beat'),I('beat'),'A rap battle on four arrows, with three speeds.'],
+['kickoff','Big Kick','extra',L('kickoff'),I('kickoff'),'Big-head soccer for one player, or two on the same keyboard.'],
+['buzzer','Buzzer','extra',L('buzzer'),I('buzzer'),'Pull back, let go, catch fire. Sixty seconds on the clock.']
+].map(([id,name,cat,url,img,text,link])=>({id,name,cat,url,img,text,link}));
+
+const $=i=>document.getElementById(i);let cat='all',cur;
+const col=g=>CATS[g.cat][1];
+function show(g){if(cur===g)return;cur=g;$('ht').textContent=g.name;$('hd').textContent=g.text;$('hp').textContent=g.link?'Open official page ↗':'Play';
+  document.documentElement.style.setProperty('--c',col(g));
+  const i=$('hi');i.hidden=!g.img;i.style.objectFit=g.id==='cold-entry'?'contain':'';i.classList.remove('in');if(g.img){i.src=g.img;void i.offsetWidth;i.classList.add('in')}}
+function open_(g){if(g.link)return void window.open(g.url,'_blank','noopener');location.hash='play='+g.id}
+function draw(){
+  $('nav').replaceChildren(...[['all',['All games','#eef2ec']],...Object.entries(CATS)].map(([k,[n,c]])=>{const b=document.createElement('button');b.textContent=n;b.style.setProperty('--k',c);b.setAttribute('aria-pressed',k===cat);b.onclick=()=>{cat=k;$('q').value='';draw();const f=GAMES.find(g=>k==='all'||g.cat===k);show(f)};return b}));
+  const q=$('q').value.trim().toLowerCase(),list=GAMES.filter(g=>(cat==='all'||g.cat===cat)&&(g.name+' '+CATS[g.cat][0]).toLowerCase().includes(q));
+  $('grid').replaceChildren(...list.map(g=>{const b=document.createElement('button');b.className='t';b.style.setProperty('--k',col(g));
+    const p=document.createElement('span');p.className='pic';const w=document.createElement('b');w.textContent=g.name;p.append(w);
+    if(g.img){const i=new Image;i.loading='lazy';i.alt='';i.src=g.img;i.onload=()=>w.remove();i.onerror=()=>i.remove();p.append(i)}
+    const n=document.createElement('span');n.className='n';for(const s of g.link?[g.name,'Official ↗']:[g.name]){const e=document.createElement('span');e.textContent=s;n.append(e)}
+    b.append(p,n);b.onmouseenter=b.onfocus=()=>show(g);b.onclick=()=>open_(g);return b}));
+  $('none').hidden=!!list.length}
+function route(){const g=GAMES.find(g=>!g.link&&'#play='+g.id===location.hash);$('stage').replaceChildren();$('play').hidden=!g;$('home').hidden=!!g;
+  document.title=g?g.name+' | Overtime':'Overtime';if(!g)return;show(g);$('pt').textContent=g.name;$('tab').href=location.href;load(g)}
+function load(g){const f=document.createElement('iframe');f.title=g.name;f.allow='autoplay; fullscreen; gamepad; clipboard-write';f.src=g.url;f.onload=()=>f.focus();$('stage').replaceChildren(f)}
+$('back').onclick=()=>{location.hash=''};$('reload').onclick=()=>load(cur);$('hp').onclick=()=>open_(cur);
+$('full').onclick=async()=>{if(!document.fullscreenEnabled)return void window.open(location.href,'_blank','noopener');try{await $('play').requestFullscreen();$('stage').firstChild.focus()}catch{window.open(location.href,'_blank','noopener')}};
+$('logo').onclick=()=>{cat='all';$('q').value='';draw();show(GAMES[0]);scrollTo(0,0)};
+$('q').oninput=()=>{cat='all';draw()};
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(!$('play').hidden)return;
+  if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus();return}
+  const t=[...document.querySelectorAll('.t')],i=t.indexOf(document.activeElement);if(i<0){if(e.key==='ArrowDown'&&t[0]){e.preventDefault();t[0].focus()}return}
+  const cols=getComputedStyle($('grid')).gridTemplateColumns.split(' ').length,d={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];if(d&&t[i+d]){e.preventDefault();t[i+d].focus()}});
+draw();show(GAMES[0]);route();
+</script>
+</body>
+</html>
