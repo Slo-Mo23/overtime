@@ -3,150 +3,342 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Overtime</title>
+<title>Overtime Games | Free Browser Games and Cold Entry Online</title>
+<meta name="description" content="Overtime Games is a free browser game site. Play Cold Entry online with friends, plus ULTRAKILL, Friday Night Funkin’, Geometry Dash, GTA-style, racing, soccer and basketball games. No sign-up.">
+<link rel="canonical" href="https://slo-mo23.github.io/overtime/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overtime Games">
+<meta property="og:title" content="Overtime Games">
+<meta property="og:description" content="Free browser games, and Cold Entry online with friends.">
+<meta property="og:url" content="https://slo-mo23.github.io/overtime/">
+<meta property="og:image" content="https://slo-mo23.github.io/overtime/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120e14">
+<link rel="icon" href="img/ball.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Overtime Games","alternateName":["Overtime","OvertimeGames"],"url":"https://slo-mo23.github.io/overtime/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{--c:#c8f560;--ink:#0e1211;--up:#181e1c;--line:#2b3431;--text:#eef2ec;--dim:#98a59f}
-*{box-sizing:border-box;margin:0}
-html{background:var(--ink);color:var(--text);font:16px/1.45 Archivo,system-ui,sans-serif;scrollbar-color:var(--line) var(--ink)}
-body{min-height:100vh}
+:root{color-scheme:dark;--bg:#120e14;--up:#211a24;--line:#3a2f3d;--ink:#fff6ea;--dim:#bcaeb8;--ball:#ff7a2f;--out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;scrollbar-color:var(--line) var(--bg);scroll-padding-top:84px}
+body{overflow-x:clip}
+body.locked{overflow:hidden}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+img{display:block;max-width:100%}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--c);outline-offset:3px}
-.wrap{max-width:1320px;margin:auto;padding:0 28px}
-header{display:flex;align-items:center;gap:24px;height:72px}
-.logo{font-weight:900;font-stretch:125%;font-size:22px;letter-spacing:-.03em;background:none;border:0;padding:4px 0}
-.logo i{display:inline-block;width:.62em;height:.62em;margin:0 .03em;border-radius:50%;background:var(--c);transition:background .3s}
-#q{margin-left:auto;width:min(270px,44vw);background:var(--up);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
-#q::placeholder{color:var(--dim)}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+.in{padding-inline:max(4vw,18px)}
 
-.hero{position:relative;height:min(46vh,400px);min-height:290px;border-radius:20px;overflow:hidden;background:#050707;display:flex;align-items:flex-end;isolation:isolate}
-.hero img{position:absolute;z-index:-2;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:50% 12%}
-.hero img.in{animation:in .35s ease-out}
-.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#050707 28%,transparent 75%)}
-.hero>div{padding:34px 38px;max-width:620px}
-.hero h1{font-size:clamp(38px,5.6vw,76px);line-height:.92;font-weight:900;font-stretch:118%;letter-spacing:-.035em;text-wrap:balance}
-.hero p{color:#c3ccc7;margin:14px 0 22px;max-width:42ch}
-.go{background:var(--c);color:#0b0e0d;border:0;border-radius:11px;padding:12px 26px;font-weight:800;font-size:17px;transition:background .3s}
-.go:hover{filter:brightness(1.12)}
-@keyframes in{from{opacity:.4;transform:translateX(18px)}}
+/* header */
+header{position:absolute;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:20px;height:76px}
+.logo{display:flex;align-items:center;font-size:24px;font-weight:900;font-stretch:125%;letter-spacing:-.035em;text-decoration:none;line-height:1}
+.logo svg{width:.92em;height:.92em;margin-right:.04em;transition:transform .7s var(--spring)}
+.logo:hover svg{transform:rotate(200deg) scale(1.12)}
+.logo span{margin-left:.32em;font-weight:500}
+#q{margin-left:auto;width:min(260px,42vw);height:44px;background:#120e14b8;border:1px solid #ffffff2e;border-radius:22px;padding:0 18px;transition:width .5s var(--out),border-color .2s}
+#q:focus{width:min(340px,52vw);border-color:var(--ball);outline:0}
+#q::placeholder{color:#d6cad2}
 
-nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:6px;overflow-x:auto;padding:16px 28px;margin:6px -28px 0;scrollbar-width:none}
-nav button{flex:none;background:none;border:0;border-radius:9px;padding:8px 14px;font-weight:650;color:var(--dim)}
-nav button:hover{color:var(--text)}
-nav button[aria-pressed=true]{background:var(--k);color:#0b0e0d}
+/* hero */
+.hero{position:relative;height:min(100svh,860px);min-height:560px;overflow:hidden;isolation:isolate;display:flex;align-items:center}
+.bg{position:absolute;inset:-4%;z-index:-3;width:108%;height:108%;max-width:none;object-fit:cover;opacity:0;transition:opacity .9s;animation:drift 24s ease-in-out infinite alternate}
+.bg.on{opacity:1}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 0,#120e1400 45%),linear-gradient(90deg,#120e14e0 0,#120e1480 42%,#120e1400 75%)}
+.beam{position:absolute;z-index:-2;top:-12%;width:46vw;height:130%;background:linear-gradient(180deg,#fff4dc3d,#fff4dc00 78%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;pointer-events:none}
+.beam.a{left:18%;animation:sweep 11s ease-in-out infinite alternate}
+.beam.b{right:0;animation:sweep 14s ease-in-out -5s infinite alternate-reverse}
+@keyframes sweep{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+.say{width:min(640px,54%);padding-bottom:96px;position:relative;z-index:2}
+.say h2{font-size:clamp(44px,7.6vw,112px);line-height:.88;letter-spacing:-.045em;font-weight:900;font-stretch:116%;text-wrap:balance}
+.say h2 i{font-style:normal;display:inline-block;white-space:nowrap}
+.say h2 b{display:inline-block;font-weight:inherit;animation:rise .75s var(--out) both;animation-delay:calc(var(--i)*22ms)}
+@keyframes rise{from{opacity:0;transform:translateY(.6em) rotate(5deg);font-stretch:62%}}
+.say p{font-size:19px;max-width:40ch;margin:20px 0 28px;color:#f0e4e4;animation:fade .7s .2s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.go,.alt{min-height:54px;border-radius:27px;padding:0 30px;font-weight:800;font-size:18px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:transform .35s var(--spring),background .2s}
+.go{background:var(--ball);color:#1c0b02}
+.go::before{content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor}
+.go:hover,.alt:hover{transform:scale(1.06)}.go:active,.alt:active{transform:scale(.96)}
+.alt{background:#fff6ea1f}.alt:hover{background:#fff6ea33}
+/* the poster on the right: a framed cover, or the three operators */
+.art{position:absolute;z-index:1;right:5vw;top:50%;width:min(38vw,540px,58vh);perspective:1100px;transform:translateY(-56%)}
+.tilt{transform:rotateY(calc(var(--x,0)*14deg - 9deg)) rotateX(calc(var(--y,0)*-10deg + 3deg));transition:transform .35s ease-out}
+.tilt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:26px;box-shadow:0 40px 70px #0009;animation:land .9s var(--out) both}
+@keyframes land{from{opacity:0;transform:translateX(90px) rotate(7deg) scale(.9)}}
+.ops{position:absolute;z-index:1;right:-1vw;bottom:104px;width:min(59vw,1060px,118vh);aspect-ratio:1152/720;transform:translate(calc(var(--x,0)*-22px),calc(var(--y,0)*-10px));transition:transform .35s ease-out}
+.ops i{position:absolute;inset:0;background:url(img/ops.webp) center/100% 100%;animation:step 1s var(--out) both}
+.ops i:nth-child(1){clip-path:inset(0 66% 0 0)}.ops i:nth-child(2){clip-path:inset(0 36% 0 36%);animation-delay:.12s}.ops i:nth-child(3){clip-path:inset(0 0 0 65%);animation-delay:.24s}
+@keyframes step{from{opacity:0;transform:translateY(120px)}}
+/* line-up with the shot clock */
+.line{position:absolute;z-index:3;left:0;right:0;bottom:26px;display:flex;align-items:flex-end;gap:12px}
+#clock{flex:none;width:76px;height:64px;border-radius:12px;background:#0a0709;color:#ff4a2a;font-weight:800;font-stretch:75%;font-size:46px;line-height:64px;font-variant-numeric:tabular-nums;text-align:center;box-shadow:inset 0 0 0 2px #ffffff1f}
+#clock.stop{color:#8c7a80}
+#clock.buzz{animation:buzz .35s}
+@keyframes buzz{25%{transform:translateX(-5px);background:#ff4a2a}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+#line{position:relative;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:14px 6px 4px}
+#line button{flex:none;width:104px;height:64px;border-radius:12px;overflow:hidden;position:relative;opacity:.62;transition:opacity .25s,transform .45s var(--spring)}
+#line button:hover{opacity:1;transform:translateY(-4px)}
+#line button[aria-current=true]{opacity:1;transform:translateY(-6px) scale(1.07);box-shadow:0 0 0 3px var(--ink)}
+#line img{width:100%;height:100%;object-fit:cover}
 
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 16px;padding:8px 0 56px}
-.t{align-self:start;min-width:0;width:100%;background:none;border:0;padding:0;text-align:left;border-radius:14px;text-decoration:none;color:inherit;display:block}
-.pic{display:flex;align-items:flex-end;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--up);position:relative;box-shadow:0 0 0 0 var(--k);transition:transform .16s,box-shadow .16s}
-.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.pic b{padding:12px 14px;font-weight:900;font-stretch:120%;font-size:23px;line-height:1;letter-spacing:-.03em;color:var(--k)}
-.t:hover .pic,.t:focus-visible .pic{transform:translateY(-4px);box-shadow:0 0 0 3px var(--k)}
-.t:focus-visible{outline:0}
-.n{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-top:10px}
-.n span:first-child{color:var(--text);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.n span+span{color:var(--dim);font-weight:450;white-space:nowrap}
-#none{color:var(--dim);padding:30px 0 80px}
-footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line);padding:20px 0 34px}
+/* filters */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:16px 12px}
+nav>div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:relative}
+nav button{flex:none;position:relative;z-index:1;min-height:44px;border-radius:22px;padding:0 18px;font-weight:700;color:var(--dim);transition:color .25s}
+nav button:hover{color:var(--ink)}
+nav button[aria-pressed=true]{color:#1c0b02}
+#pill{position:absolute;left:0;top:0;height:44px;width:100px;border-radius:22px;background:var(--ink);transition:transform .5s var(--out),width .5s var(--out)}
 
+/* games */
+main{padding-block:14px 72px}
+main h2{font-size:clamp(28px,3.4vw,44px);font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:1.05;margin:18px 0 22px}
+#recent{margin-bottom:34px}
+#recent div{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px}
+#recent a{flex:none;display:flex;align-items:center;gap:12px;background:var(--up);border-radius:16px;padding:8px 20px 8px 8px;text-decoration:none;font-weight:700;transition:background .2s,transform .4s var(--spring)}
+#recent a:hover{background:var(--line);transform:translateY(-3px)}
+#recent img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 20px}
+.card{text-decoration:none;display:block;position:relative;border-radius:18px;transition:opacity .7s var(--out),transform .7s var(--out)}
+.card.pre{opacity:0;transform:translateY(46px) scale(.96)}
+.pic{display:block;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--up);position:relative;transform:perspective(800px) rotateX(calc(var(--ry,0)*-9deg)) rotateY(calc(var(--rx,0)*11deg));transition:transform .3s ease-out,box-shadow .3s}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .7s var(--out)}
+.pic::after{content:"";position:absolute;inset:-60%;background:radial-gradient(closest-side,#fff6ea66,#fff6ea00);transform:translate(calc(var(--rx,0)*50%),calc(var(--ry,0)*50%));opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover .pic,.card:focus-visible .pic{box-shadow:0 22px 40px #000a,0 0 0 3px var(--ink)}
+.card:hover .pic::after{opacity:1}
+.card:hover img,.card:focus-visible img{transform:scale(1.09)}
+.card:focus-visible{outline:0}
+.card h3{font-size:19px;font-weight:800;line-height:1.2;margin-top:14px;letter-spacing:-.01em;transition:font-stretch .35s var(--out);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card:hover h3{font-stretch:112%}
+.card p{color:var(--dim);font-size:15px;margin-top:4px}
+.card small{position:absolute;top:12px;left:12px;font-size:13px;font-weight:700;background:var(--bg);border-radius:12px;padding:3px 11px}
+#none{color:var(--dim);padding:30px 0 60px;font-size:18px}
+footer{background:var(--ball);color:#240e03;padding-block:52px 44px;position:relative;overflow:hidden}
+footer h2{font-size:clamp(34px,6vw,84px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:.95}
+footer p{max-width:62ch;margin-top:16px;font-size:17px;font-weight:500}
+footer svg{position:absolute;right:-60px;top:-30px;width:340px;height:340px;opacity:.28;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* player */
 #play{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
-#stage{flex:1;position:relative;min-height:0}
-#stage iframe{outline:0;position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--ink)}
+#stage{flex:1;position:relative;min-height:0;overflow:hidden}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;outline:0;background:#000}
+#load{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;transition:opacity .6s;overflow:hidden;background:#000}
+#load.gone{opacity:0;pointer-events:none}
+#load .bk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+#load .cv{position:relative;width:min(300px,50vw);aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+#load strong{position:relative;font-size:clamp(26px,4vw,46px);font-weight:900;font-stretch:118%;letter-spacing:-.03em;line-height:1}
+.drib{position:relative;width:44px;height:74px}
+.drib svg{position:absolute;left:4px;top:0;width:36px;height:36px;animation:drib .5s cubic-bezier(.33,0,.66,.33) infinite alternate}
+.drib::after{content:"";position:absolute;left:4px;bottom:0;width:36px;height:6px;border-radius:50%;background:#000a;animation:shade .5s infinite alternate}
+@keyframes drib{to{transform:translateY(32px) scaleY(.92)}}
+@keyframes shade{from{transform:scale(.5);opacity:.4}}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg)}
 .bar strong{margin:0 auto 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar button,.bar a{background:var(--up);color:var(--text);border:0;border-radius:9px;padding:8px 14px;font-weight:650;text-decoration:none;white-space:nowrap}
+.bar button,.bar a{min-height:44px;display:inline-flex;align-items:center;background:var(--up);border-radius:22px;padding:0 18px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s}
 .bar button:hover,.bar a:hover{background:var(--line)}
-.bar #full{background:var(--c);color:#0b0e0d}
+.bar #full{background:var(--ball);color:#1c0b02}
 #play:fullscreen .bar{display:none}
-@media(max-width:640px){.wrap{padding:0 16px}nav{margin:6px -16px 0;padding:14px 16px}.hero>div{padding:22px}#grid{grid-template-columns:1fr 1fr;gap:16px 12px}#reload{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* first visit: the ball drops in and becomes the O */
+#tip{position:fixed;inset:0;z-index:40;background:var(--ball);display:grid;place-items:center;pointer-events:none;animation:lift .55s 1.35s var(--out) forwards}
+#tip div{display:flex;align-items:center;font-size:clamp(44px,11vw,150px);font-weight:900;font-stretch:125%;letter-spacing:-.05em;line-height:1;color:#240e03}
+#tip svg{width:.92em;height:.92em;animation:drop 1s both}
+#tip b{display:inline-block;animation:pop .5s var(--spring) both;animation-delay:calc(.62s + var(--i)*45ms)}
+@keyframes drop{0%{transform:translateY(-90vh) rotate(-240deg);animation-timing-function:cubic-bezier(.5,0,.9,.5)}45%{transform:translateY(0) rotate(-90deg) scale(1.12,.86);animation-timing-function:cubic-bezier(.1,.6,.5,1)}68%{transform:translateY(-22vh) rotate(-30deg);animation-timing-function:cubic-bezier(.5,0,.9,.5)}90%{transform:translateY(0) scale(1.06,.93)}100%{transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(.4em) scale(.5)}}
+@keyframes lift{to{transform:translateY(-101%)}}
+
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+.quiet .bg,.quiet .beam,.quiet footer svg{animation-play-state:paused}
+@media(max-width:800px){
+ .hero{align-items:flex-end;height:min(100svh,760px)}.say{width:100%;padding-bottom:124px}.say p{font-size:17px;margin:12px 0 20px}
+ .art{right:50%;top:92px;transform:translateX(50%);width:min(52vw,250px)}.logo{font-size:20px}header{gap:12px}#q{width:112px;padding:0 14px}#q:focus{width:150px}.ops{right:-8%;bottom:auto;top:66px;height:auto;width:116%}
+ .hero::before{background:linear-gradient(0deg,var(--bg) 12%,#120e14c4 46%,#120e1400 78%)}
+ #grid{grid-template-columns:1fr 1fr;gap:24px 14px}.card h3{font-size:16px}.card p{display:none}#reload{display:none}
+ #line button{width:84px;height:56px}#clock{width:62px;height:56px;line-height:56px;font-size:38px}.bar{padding:6px 8px}.bar a{display:none}
+}
+@media(max-width:800px) and (max-height:620px){.hero{height:auto;padding-top:300px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}#tip{display:none}.card.pre{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap" id="home">
-  <header>
-    <button class="logo" id="logo" aria-label="Overtime, show all games"><i></i>vertime</button>
-    <input id="q" type="search" placeholder="Search games  ( / )" aria-label="Search games">
-  </header>
-  <section class="hero" aria-label="Selected game">
-    <img id="hi" alt="">
-    <div><h1 id="ht"></h1><p id="hd"></p><button class="go" id="hp">Play</button></div>
-  </section>
-  <nav id="nav" aria-label="Game types"></nav>
-  <main id="grid"></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#ff7a2f"/><path d="M50 2a48 48 0 0 1 0 96 60 60 0 0 0 0-96" fill="#e2581a"/><path d="M50 2v96M2 50h96M17 15q30 35 0 70M83 15q-30 35 0 70" fill="none" stroke="#240e03" stroke-width="5"/></symbol><symbol id="ink" viewBox="0 0 100 100"><g fill="none" stroke="#240e03" stroke-width="7"><circle cx="50" cy="50" r="45"/><path d="M50 5v90M5 50h90M17 17q30 33 0 66M83 17q-30 33 0 66"/></g></symbol></svg>
+<div id="home">
+<header class="in">
+  <h1><a class="logo" id="logo" href="./" aria-label="Overtime Games"><svg aria-hidden="true"><use href="#ball"/></svg>vertime<span>Games</span></a></h1>
+  <input id="q" type="search" placeholder="Search" aria-label="Search games" autocomplete="off">
+</header>
+<section class="hero in" id="hero" aria-label="Featured games">
+  <img class="bg on" alt="" src="img/s/cold-entry.webp"><img class="bg" alt="">
+  <div class="beam a"></div><div class="beam b"></div>
+  <div class="say" id="say"><h2>Cold Entry</h2><p>Tactical shooter made for this site. Run the campaign, or fight friends online.</p></div>
+  <div id="art"></div>
+  <div class="line in"><button id="clock" title="Stop or start the line-up" aria-label="Stop the line-up">8</button><div id="line"></div></div>
+</section>
+<nav class="in" aria-label="Game types"><div id="nav"><span id="pill"></span><button data-k="all" aria-pressed="true">All games</button><button data-k="ours" aria-pressed="false">Our game</button><button data-k="ultrakill" aria-pressed="false">ULTRAKILL</button><button data-k="gta" aria-pressed="false">GTA</button><button data-k="geometry dash" aria-pressed="false">Geometry Dash</button><button data-k="racing" aria-pressed="false">Racing</button><button data-k="granny" aria-pressed="false">Granny</button><button data-k="fnf" aria-pressed="false">FNF</button><button data-k="soccer" aria-pressed="false">Soccer</button><button data-k="basketball" aria-pressed="false">Basketball</button></div></nav>
+<main class="in">
+  <section id="recent" hidden><h2>Jump back in</h2><div></div></section>
+  <h2 id="gt">All games</h2>
+  <div id="grid">
+<a class="card" id="g-cold-entry" data-cat="ours" href="#play=cold-entry" data-src="games/cold-entry/index.html"><span class="pic"><img src="img/cold-entry.webp" alt="Cold Entry" width="480" height="360" loading="lazy" decoding="async"></span><h3>Cold Entry</h3><p>Tactical shooter made for this site. Run the campaign, or fight friends online in free for all and team deathmatch.</p></a>
+<a class="card" id="g-ultrakill" data-cat="ultrakill" href="#play=ultrakill" data-src="https://itch.io/embed-upload/19611552?color=0e1312"><span class="pic"><img src="img/ultrakill.webp" alt="ULTRAKILL Demo" width="480" height="360" loading="lazy" decoding="async"></span><h3>ULTRAKILL Demo</h3><p>The opening chapter in your browser. Fan port by Cake Logic, game by Hakita and New Blood.</p></a>
+<a class="card" id="g-fnf" data-cat="fnf" href="#play=fnf" data-src="https://cloud.onlinegames.io/games/2024/cube/friday-night-funkin/index-og.html"><span class="pic"><img src="img/fnf.webp" alt="Friday Night Funkin’" width="480" height="360" loading="lazy" decoding="async"></span><h3>Friday Night Funkin’</h3><p>Out-rap everybody, one arrow at a time.</p></a>
+<a class="card" id="g-bstars" data-cat="basketball" href="#play=bstars" data-src="https://html5.gamedistribution.com/69d78d071f704fa183d75b4114ae40ec/"><span class="pic"><img src="img/bstars.webp" alt="Basketball Stars" width="480" height="360" loading="lazy" decoding="async"></span><h3>Basketball Stars</h3><p>One on one with steals, blocks and dunks. 1 or 2 players.</p></a>
+<a class="card" id="g-madalin" data-cat="racing" href="#play=madalin" data-src="https://www.madalingames.com/madalingames/wp-content/uploads/games/webgl/M/MSC2-WEBGL/index.html"><span class="pic"><img src="img/madalin.webp" alt="Madalin Stunt Cars 2" width="480" height="360" loading="lazy" decoding="async"></span><h3>Madalin Stunt Cars 2</h3><p>Supercars, huge ramps and loops. Drive anywhere.</p></a>
+<a class="card" id="g-gta-sim" data-cat="gta" href="#play=gta-sim" data-src="https://www.onlinegames.io/games/2023/unity2/gta-simulator/index.html"><span class="pic"><img src="img/gta-sim.webp" alt="GTA Simulator" width="480" height="360" loading="lazy" decoding="async"></span><h3>GTA Simulator</h3><p>Open city, cars and guns in 3D. Fan-style, not by Rockstar.</p></a>
+<a class="card" id="g-gd-fn" data-cat="geometry dash" href="#play=gd-fn" data-src="https://www.onlinegames.io/games/2023/q2/geometry-dash-freezenova/index.html"><span class="pic"><img src="img/gd-fn.webp" alt="Geometry Dash FreezeNova" width="480" height="360" loading="lazy" decoding="async"></span><h3>Geometry Dash FreezeNova</h3><p>Jump the spikes to the beat. FreezeNova’s take on the original.</p></a>
+<a class="card" id="g-stick-gta" data-cat="gta" href="#play=stick-gta" data-src="https://cloud.onlinegames.io/games/2024/unity3/stickman-gta-city/index-og.html"><span class="pic"><img src="img/stick-gta.webp" alt="Stickman GTA City" width="480" height="360" loading="lazy" decoding="async"></span><h3>Stickman GTA City</h3><p>Steal cars and cause chaos as a stickman.</p></a>
+<a class="card" id="g-garcello" data-cat="fnf" href="#play=garcello" data-src="https://cloud.onlinegames.io/games/2024/cube/fnf-garcello/index.html"><span class="pic"><img src="img/garcello.webp" alt="FNF Garcello" width="480" height="360" loading="lazy" decoding="async"></span><h3>FNF Garcello</h3><p>The fan favourite mod with the smoke and the slow song.</p></a>
+<a class="card" id="g-flegends" data-cat="soccer" href="#play=flegends" data-src="https://html5.gamedistribution.com/ecd138ae69cf4e92b5f5cdd328b6b62e/"><span class="pic"><img src="img/flegends.webp" alt="Football Legends" width="480" height="360" loading="lazy" decoding="async"></span><h3>Football Legends</h3><p>Big heads, power shots. 1 or 2 players.</p></a>
+<a class="card" id="g-hexgl" data-cat="racing" href="#play=hexgl" data-src="games/hexgl/index.html"><span class="pic"><img src="img/hexgl.webp" alt="HexGL" width="480" height="360" loading="lazy" decoding="async"></span><h3>HexGL</h3><p>Futuristic hover racing at silly speeds. By Thibaut Despoulain.</p></a>
+<a class="card" id="g-brandom" data-cat="basketball" href="#play=brandom" data-src="https://html5.gamedistribution.com/bf1268dccb5d43e7970bb3edaa54afc8/"><span class="pic"><img src="img/brandom.webp" alt="Basket Random" width="480" height="360" loading="lazy" decoding="async"></span><h3>Basket Random</h3><p>Floppy players, one button, new rules every point.</p></a>
+<a class="card" id="g-famidash" data-cat="geometry dash" href="#play=famidash" data-src="https://cloud.onlinegames.io/games/2026/em/famidash/index.html"><span class="pic"><img src="img/famidash.webp" alt="FamiDash" width="480" height="360" loading="lazy" decoding="async"></span><h3>FamiDash</h3><p>Geometry Dash rebuilt as a real NES game.</p></a>
+<a class="card" id="g-drift" data-cat="racing" href="#play=drift" data-src="https://www.onlinegames.io/games/2023/unity/drift-hunters-pro/index.html"><span class="pic"><img src="img/drift.webp" alt="Drift Hunters Pro" width="480" height="360" loading="lazy" decoding="async"></span><h3>Drift Hunters Pro</h3><p>Pick a car and slide it round the track.</p></a>
+<a class="card" id="g-pens" data-cat="soccer" href="#play=pens" data-src="https://html5.gamedistribution.com/571b9df027e449f78e3869ba19658754/"><span class="pic"><img src="img/pens.webp" alt="Penalty Shooters 2" width="480" height="360" loading="lazy" decoding="async"></span><h3>Penalty Shooters 2</h3><p>Take the kicks, then save them too.</p></a>
+<a class="card" id="g-dboss" data-cat="racing" href="#play=dboss" data-src="https://www.onlinegames.io/games/2023/mjs/drift-boss/index.html"><span class="pic"><img src="img/dboss.webp" alt="Drift Boss" width="480" height="360" loading="lazy" decoding="async"></span><h3>Drift Boss</h3><p>One button. Don’t fall off.</p></a>
+<a class="card" id="g-headsoc" data-cat="soccer" href="#play=headsoc" data-src="https://www.onlinegames.io/games/2023/construct/280/head-soccer-2022/index.html"><span class="pic"><img src="img/headsoc.webp" alt="Head Soccer 2022" width="480" height="360" loading="lazy" decoding="async"></span><h3>Head Soccer 2022</h3><p>Big heads, small goals. 1 or 2 players.</p></a>
+<a class="card" id="g-highway" data-cat="racing" href="#play=highway" data-src="https://www.onlinegames.io/games/2024/unity/highway-racer-pro/index.html"><span class="pic"><img src="img/highway.webp" alt="Highway Racer Pro" width="480" height="360" loading="lazy" decoding="async"></span><h3>Highway Racer Pro</h3><p>Weave through traffic flat out.</p></a>
+<a class="card" id="g-fnf3d" data-cat="fnf" href="#play=fnf3d" data-src="https://www.onlinegames.io/games/2022/unity/fnf-funk-3d/index.html"><span class="pic"><img src="img/fnf3d.webp" alt="FNF Funk 3D" width="480" height="360" loading="lazy" decoding="async"></span><h3>FNF Funk 3D</h3><p>Hit the arrows on time in a 3D rap battle.</p></a>
+<a class="card" id="g-fking" data-cat="soccer" href="#play=fking" data-src="https://www.onlinegames.io/games/2024/construct/226/football-king/index.html"><span class="pic"><img src="img/fking.webp" alt="Football King" width="480" height="360" loading="lazy" decoding="async"></span><h3>Football King</h3><p>Quick side-on soccer for 1 or 2 players.</p></a>
+<a class="card" id="g-frvr" data-cat="basketball" href="#play=frvr" data-src="https://basketball.frvr.com/"><span class="pic"><img src="img/frvr.webp" alt="Basketball FRVR" width="480" height="360" loading="lazy" decoding="async"></span><h3>Basketball FRVR</h3><p>Swipe to shoot and keep the streak alive.</p></a>
+<a class="card" id="g-granny" data-cat="granny" href="https://playhop.com/app/granny-2-original-307198" target="_blank" rel="noopener"><span class="pic"><img src="img/granny.webp" alt="Granny 2" width="480" height="360" loading="lazy" decoding="async"></span><h3>Granny 2</h3><p>Get out of the house before they hear you. Opens on Playhop.</p><small>Playhop ↗</small></a>
+<a class="card" id="g-gd-real" data-cat="geometry dash" href="https://www.geometrydash.com/" target="_blank" rel="noopener"><span class="pic"><img src="img/gd-real.webp" alt="Geometry Dash" width="480" height="360" loading="lazy" decoding="async"></span><h3>Geometry Dash</h3><p>The free browser demo on its maker’s own site.</p><small>Official site ↗</small></a>
+  </div>
   <p id="none" hidden>No games match that. Try a shorter word.</p>
-  <footer>No ads, no sign-ups. Tiles marked Official open the real game’s own site.</footer>
+</main>
+<footer class="in">
+  <svg aria-hidden="true"><use href="#ink"/></svg>
+  <h2>Overtime Games</h2>
+  <p>A free place to play browser games when the day should already be over. Cold Entry is our own game, with online matches hosted by the players themselves. Everything else belongs to the people who made it and plays straight from their hosts, some of whom show their own ads.</p>
+</footer>
 </div>
 <section id="play" hidden aria-label="Game player">
-  <div id="stage"></div>
+  <div id="stage"><div id="load"><img class="bk" alt=""><img class="cv" alt=""><strong></strong><div class="drib"><svg aria-hidden="true"><use href="#ball"/></svg></div></div></div>
   <div class="bar"><button id="back">← Games</button><strong id="pt"></strong>
   <button id="reload">Restart</button><a id="tab" target="_blank" rel="noopener">New tab ↗</a><button id="full">Fullscreen</button></div>
 </section>
 <script>
-const CATS={mine:['My game','#c8f560'],ultra:['ULTRAKILL','#ff5a45'],gta:['GTA','#ffb648'],gd:['Geometry Dash','#5ce1ff'],race:['Racing','#ff8a3d'],granny:['Granny','#d9c7a0'],fnf:['FNF','#ff6fb5'],soccer:['Soccer','#6ee787'],hoops:['Basketball','#ffa25c'],extra:['Extras','#a9b4ff']};
-// To add a game: [id, name, type, address, cover image, short description]. Add 'link' at the end to open a web page in a new tab instead.
-const L=id=>'games/'+id+'/index.html',I=id=>'img/'+id+'.jpg';
-const O='https://www.onlinegames.io/games/',OC='https://cloud.onlinegames.io/games/',GD=id=>'https://html5.gamedistribution.com/'+id+'/?gd_sdk_referrer_url='+encodeURIComponent(location.href.split('#')[0]);
-const GAMES=[
-['cold-entry','Cold Entry','mine',L('cold-entry'),'img/cold-entry.png','Stack up, breach and clear, or go online: free for all and team deathmatch with quick match or a private code. Made by the owner of this site.'],
-['uk-demo','ULTRAKILL Demo','ultra','https://itch.io/embed-upload/19611552?color=0e1312',I('ultrakill'),'The opening chapter in your browser. Fan port by Cake Logic, game by Hakita and New Blood.'],
-['bstars','Basketball Stars','hoops',GD('69d78d071f704fa183d75b4114ae40ec'),I('bstars'),'One on one with steals, blocks and dunks. 1 or 2 players.'],
-['madalin','Madalin Stunt Cars 2','race','https://www.madalingames.com/madalingames/wp-content/uploads/games/webgl/M/MSC2-WEBGL/index.html',I('madalin'),'Supercars, huge ramps and loops. Drive anywhere.'],
-['gta-sim','GTA Simulator','gta',O+'2023/unity2/gta-simulator/index.html',I('gta-sim'),'Open city, cars and guns in 3D. A fan-style game, not Rockstar’s.'],
-['stick-gta','Stickman GTA City','gta',OC+'2024/unity3/stickman-gta-city/index-og.html',I('stick-gta'),'Steal cars and cause chaos as a stickman.'],
-['gd-fn','Geometry Dash FreezeNova','gd',O+'2023/q2/geometry-dash-freezenova/index.html',I('gd-fn'),'Jump the spikes to the beat. FreezeNova’s take on the original.'],
-['drift','Drift Hunters Pro','race',O+'2023/unity/drift-hunters-pro/index.html',I('drift'),'Pick a car and slide it round the track.'],
-['hexgl','HexGL','race',L('hexgl'),I('hexgl'),'Futuristic hover racing at silly speeds. By Thibaut Despoulain.'],
-['highway','Highway Racer Pro','race',O+'2024/unity/highway-racer-pro/index.html',I('highway'),'Weave through traffic flat out.'],
-['fnf3d','FNF Funk 3D','fnf',O+'2022/unity/fnf-funk-3d/index.html',I('fnf3d'),'Hit the arrows on time in a 3D rap battle. A fan game.'],
-['pens','Penalty Shooters 2','soccer',GD('571b9df027e449f78e3869ba19658754'),I('pens'),'Pick a team, take the kicks and save them too.'],
-['headsoc','Head Soccer 2022','soccer',O+'2023/construct/280/head-soccer-2022/index.html',I('headsoc'),'Big heads, small goals. 1 or 2 players.'],
-['fking','Football King','soccer',O+'2024/construct/226/football-king/index.html',I('fking'),'Quick side-on soccer for 1 or 2 players.'],
-['frvr','Basketball FRVR','hoops','https://basketball.frvr.com/',I('frvr'),'Swipe to shoot and keep the streak alive.'],
-['gd-real','Geometry Dash','gd','https://www.geometrydash.com/','https://www.geometrydash.com/assets/og-image.png','The official free browser demo, on its maker’s site.','link'],
-['fnf-real','Friday Night Funkin’','fnf','https://www.newgrounds.com/portal/view/770371','','The real game, free on Newgrounds.','link'],
-['ultrakill','ULTRAKILL (full game)','ultra','https://store.steampowered.com/app/1229490/ULTRAKILL/','','Like the demo? Buy the full game on Steam. It needs a PC.','link'],
-['redline','Redline','ultra',L('redline'),I('redline'),'Dash, blast and stay close. Blood is fuel, so backing off gets you killed.'],
-['hotwire','Hotwire','extra',L('hotwire'),I('hotwire'),'Steal any car in the city, run packages for cash and shake off the cops.'],
-['cube','Cube Rush','extra',L('cube'),I('cube'),'One button, a lot of spikes and a beat to jump to.'],
-['night','Night Lap','extra',L('night'),I('night'),'Flat out at sunset, weaving through traffic to beat the clock.'],
-['nana','Nana','granny',L('nana'),I('nana'),'Find three keys and get out of the house. She hears you run.'],
-['beat','Beat Down','extra',L('beat'),I('beat'),'A rap battle on four arrows, with three speeds.'],
-['kickoff','Big Kick','extra',L('kickoff'),I('kickoff'),'Big-head soccer for one player, or two on the same keyboard.'],
-['buzzer','Buzzer','extra',L('buzzer'),I('buzzer'),'Pull back, let go, catch fire. Sixty seconds on the clock.']
-].map(([id,name,cat,url,img,text,link])=>({id,name,cat,url,img,text,link}));
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+// Every game is one <a class="card"> line above. Nothing else needs changing to add or remove one.
+const cards=[...document.querySelectorAll('.card')];
+const G=cards.map(c=>({c,id:c.id.slice(2),name:c.querySelector('h3').textContent,text:c.querySelector('p').textContent,cat:c.dataset.cat,src:c.dataset.src,img:c.querySelector('img')}));
+const by=id=>G.find(g=>g.id===id),store={get(k){try{return JSON.parse(localStorage['overtime.'+k])}catch{return null}},set(k,v){try{localStorage['overtime.'+k]=JSON.stringify(v)}catch{}}};
+const morph=f=>{if(calm||!document.startViewTransition||document.hidden){f();return Promise.resolve()}const t=document.startViewTransition(f);t.ready.catch(()=>{});return t.finished.catch(()=>{})};
 
-const $=i=>document.getElementById(i);let cat='all',cur;
-const col=g=>CATS[g.cat][1];
-function show(g){if(cur===g)return;cur=g;$('ht').textContent=g.name;$('hd').textContent=g.text;$('hp').textContent=g.link?'Open official page ↗':'Play';
-  document.documentElement.style.setProperty('--c',col(g));
-  const i=$('hi');i.hidden=!g.img;i.style.objectFit=g.id==='cold-entry'?'contain':'';i.classList.remove('in');if(g.img){i.src=g.img;void i.offsetWidth;i.classList.add('in')}}
-function open_(g){if(g.link)return void window.open(g.url,'_blank','noopener');location.hash='play='+g.id}
-function draw(){
-  $('nav').replaceChildren(...[['all',['All games','#eef2ec']],...Object.entries(CATS)].map(([k,[n,c]])=>{const b=document.createElement('button');b.textContent=n;b.style.setProperty('--k',c);b.setAttribute('aria-pressed',k===cat);b.onclick=()=>{cat=k;$('q').value='';draw();const f=GAMES.find(g=>k==='all'||g.cat===k);show(f)};return b}));
-  const q=$('q').value.trim().toLowerCase(),list=GAMES.filter(g=>(cat==='all'||g.cat===cat)&&(g.name+' '+CATS[g.cat][0]).toLowerCase().includes(q));
-  $('grid').replaceChildren(...list.map(g=>{const b=document.createElement('button');b.className='t';b.style.setProperty('--k',col(g));
-    const p=document.createElement('span');p.className='pic';const w=document.createElement('b');w.textContent=g.name;p.append(w);
-    if(g.img){const i=new Image;i.loading='lazy';i.alt='';i.src=g.img;i.onload=()=>w.remove();i.onerror=()=>i.remove();p.append(i)}
-    const n=document.createElement('span');n.className='n';for(const s of g.link?[g.name,'Official ↗']:[g.name]){const e=document.createElement('span');e.textContent=s;n.append(e)}
-    b.append(p,n);b.onmouseenter=b.onfocus=()=>show(g);b.onclick=()=>open_(g);return b}));
-  $('none').hidden=!!list.length}
-function route(){const g=GAMES.find(g=>!g.link&&'#play='+g.id===location.hash);$('stage').replaceChildren();$('play').hidden=!g;$('home').hidden=!!g;
-  document.title=g?g.name+' | Overtime':'Overtime';if(!g)return;show(g);$('pt').textContent=g.name;$('tab').href=location.href;load(g)}
-function load(g){const f=document.createElement('iframe');f.title=g.name;f.allow='autoplay; fullscreen; gamepad; clipboard-write';f.src=g.url;f.onload=()=>f.focus();$('stage').replaceChildren(f)}
-$('back').onclick=()=>{location.hash=''};$('reload').onclick=()=>load(cur);$('hp').onclick=()=>open_(cur);
-$('full').onclick=async()=>{if(!document.fullscreenEnabled)return void window.open(location.href,'_blank','noopener');try{await $('play').requestFullscreen();$('stage').firstChild.focus()}catch{window.open(location.href,'_blank','noopener')}};
-$('logo').onclick=()=>{cat='all';$('q').value='';draw();show(GAMES[0]);scrollTo(0,0)};
-$('q').oninput=()=>{cat='all';draw()};
+/* first visit */
+{let seen=1;try{seen=sessionStorage.ot;sessionStorage.ot=1}catch{}
+ if(!seen&&!calm&&!location.hash){const d=el('div');d.innerHTML='<svg><use href="#ink"/></svg>'+[...'vertime'].map((c,i)=>`<b style="--i:${i}">${c}</b>`).join('');const t=el('div',{id:'tip'},d);t.setAttribute('aria-hidden','true');document.body.append(t);setTimeout(()=>t.remove(),2000)}}
+
+/* hero */
+const star=['cold-entry','ultrakill','fnf','bstars','madalin','gta-sim','gd-fn','drift'].map(by).filter(Boolean),bgs=document.querySelectorAll('.bg');
+let cur,left=8,held=calm,hover=false,side=0,busy=false;
+function show(g,fast){
+  if(cur===g)return;cur=g;left=8;if(!held)$('clock').textContent=left;
+  const next=bgs[side^=1],old=bgs[side^1];next.src='img/s/'+g.id+'.webp';next.classList.add('on');old.classList.remove('on');
+  let n=0;const h=el('h2');h.setAttribute('aria-label',g.name);
+  g.name.split(' ').forEach((w,k)=>{if(k)h.append(' ');const s=el('i');s.setAttribute('aria-hidden','true');for(const c of w){const b=el('b',{textContent:c});b.style.setProperty('--i',fast?0:n++);s.append(b)}h.append(s)});
+  if(g.name.length>14)h.style.fontSize='clamp(38px,5.6vw,84px)';
+  const go=el('a',{className:'go',textContent:'Play',href:g.c.href});if(!g.src){go.target='_blank';go.rel='noopener'}
+  $('say').replaceChildren(h,el('p',{textContent:g.text}),el('div',{className:'btns'},go,el('button',{className:'alt',id:'any',textContent:'Pick for me',onclick:pick})));
+  const a=$('art');
+  if(g.id==='cold-entry'){a.className='ops';a.replaceChildren(el('i'),el('i'),el('i'))}
+  else{a.className='art';a.replaceChildren(el('div',{className:'tilt'},el('img',{src:g.img.src,alt:''})))}
+  [...$('line').children].forEach(b=>{const on=b.g===g;b.setAttribute('aria-current',on);if(on)$('line').scrollTo({left:b.offsetLeft-$('line').clientWidth/2+52,behavior:calm?'auto':'smooth'})});
+}
+const step=d=>show(star[(star.indexOf(cur)+d+star.length)%star.length]);
+$('line').append(...star.map(g=>{const b=el('button',{onclick(){show(g)}},el('img',{src:g.img.src,alt:''}));b.g=g;b.setAttribute('aria-label','Show '+g.name);return b}));
+// Spins through the games like a slot machine and stops on one.
+async function pick(){
+  if(busy)return;busy=true;const pool=G.filter(g=>g.src&&g!==cur),end=pool[Math.random()*pool.length|0];
+  if(!calm)for(let i=0;i<9;i++){show(pool[Math.random()*pool.length|0],true);await new Promise(r=>setTimeout(r,70+i*i*5))}
+  show(end);busy=false;left=16;$('say').querySelector('.go').focus({preventScroll:true});
+}
+setInterval(()=>{
+  if(held||hover||busy||document.hidden||!$('play').hidden||scrollY>innerHeight*.7)return;
+  if(--left>0){$('clock').textContent=left;return}
+  const c=$('clock');c.textContent=0;c.classList.remove('buzz');void c.offsetWidth;c.classList.add('buzz');step(1)},1000);
+const hold=v=>{held=v;$('clock').classList.toggle('stop',v);$('clock').setAttribute('aria-label',v?'Start the line-up':'Stop the line-up')};
+$('clock').onclick=()=>hold(!held);
+$('say').onpointerenter=()=>hover=true;$('say').onpointerleave=()=>hover=false;
+let frame=0;$('hero').onpointermove=e=>{if(calm||e.pointerType==='touch'||frame)return;frame=requestAnimationFrame(()=>{frame=0;const s=$('art').style;s.setProperty('--x',(e.clientX/innerWidth*2-1).toFixed(2));s.setProperty('--y',(e.clientY/innerHeight*2-1).toFixed(2))})};
+// Animations rest while the top of the page is out of view.
+const rest=new IntersectionObserver(([e])=>$('hero').classList.toggle('quiet',!e.isIntersecting));rest.observe($('hero'));
+
+/* cards */
+if(!calm)$('grid').addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c||e.pointerType==='touch')return;const r=c.firstChild.getBoundingClientRect(),s=c.firstChild.style;s.setProperty('--rx',((e.clientX-r.left)/r.width*2-1).toFixed(2));s.setProperty('--ry',Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1)).toFixed(2))});
+for(const g of G)g.c.onpointerleave=()=>{g.c.firstChild.style.removeProperty('--rx');g.c.firstChild.style.removeProperty('--ry')};
+if(!calm){let q=0;const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){seen.unobserve(e.target);const c=e.target;setTimeout(()=>c.classList.remove('pre'),(q++%6)*60)}},{rootMargin:'0px 0px -6% 0px'});
+ for(const c of cards)if(c.getBoundingClientRect().top>innerHeight){c.classList.add('pre');seen.observe(c)}}
+
+/* filters and search */
+let cat='all';const tabs=[...document.querySelectorAll('#nav button')];
+function pill(){const b=tabs.find(b=>b.dataset.k===cat);$('pill').style.width=b.offsetWidth+'px';$('pill').style.transform=`translateX(${b.offsetLeft}px)`}
+function sift(){
+  const q=$('q').value.trim().toLowerCase();let n=0;
+  for(const g of G){const on=(cat==='all'||g.cat===cat)&&(g.name+' '+g.cat).toLowerCase().replace('’',"'").includes(q.replace('’',"'"));g.c.hidden=!on;g.c.classList.remove('pre');n+=on}
+  $('none').hidden=n>0;$('gt').textContent=q?'Results':tabs.find(b=>b.dataset.k===cat).textContent;$('recent').hidden=cat!=='all'||!!q||!$('recent').lastElementChild.children.length;
+}
+async function shuffle(k){
+  cat=k;for(const b of tabs)b.setAttribute('aria-pressed',b.dataset.k===k);pill();$('q').value='';
+  const near=G.filter(g=>{const r=g.c.getBoundingClientRect();return r.bottom>-300&&r.top<innerHeight+300||g.cat===k});
+  for(const g of near)g.c.style.viewTransitionName='c-'+g.id;
+  await morph(sift);for(const g of G)g.c.style.viewTransitionName='';
+}
+for(const b of tabs)b.onclick=()=>{b.scrollIntoView({inline:'center',block:'nearest',behavior:calm?'auto':'smooth'});shuffle(b.dataset.k);if(scrollY>$('hero').offsetHeight)scrollTo({top:$('hero').offsetHeight,behavior:calm?'auto':'smooth'})};
+$('q').oninput=()=>{if(cat!=='all'){cat='all';for(const b of tabs)b.setAttribute('aria-pressed',b.dataset.k==='all');pill()}sift();if($('q').value&&scrollY<$('hero').offsetHeight*.5)scrollTo({top:0})};
+$('q').onkeydown=e=>{if(e.key==='Enter'){const f=G.find(g=>!g.c.hidden);if(f&&$('q').value.trim())f.c.click()}};
+
+/* recently played */
+function recent(){const l=(store.get('recent')||[]).map(by).filter(g=>g&&g.src).slice(0,5);$('recent').lastElementChild.replaceChildren(...l.map(g=>el('a',{href:'#play='+g.id},el('img',{src:g.img.src,alt:''}),g.name)));sift()}
+
+/* player */
+let on=null,timer=0,run=0;
+function load(g){
+  const me=++run,t=performance.now(),f=el('iframe',{title:g.name,allow:'autoplay; fullscreen; gamepad; clipboard-write; keyboard-lock'}),L=$('load');clearTimeout(timer);
+  L.classList.remove('gone');L.hidden=false;L.children[0].src='img/s/'+g.id+'.webp';L.children[1].src=g.img.src;L.children[2].textContent=g.name;
+  const ready=()=>{if(me!==run)return;clearTimeout(timer);timer=setTimeout(()=>{L.classList.add('gone');f.focus();timer=setTimeout(()=>L.hidden=true,650)},Math.max(0,900-(performance.now()-t)))};
+  f.onload=ready;f.src=g.src+(g.src.includes('html5.gamedistribution.com')?'?gd_sdk_referrer_url='+encodeURIComponent(location.href.split('#')[0]):'');
+  $('stage').querySelector('iframe')?.remove();$('stage').prepend(f);timer=setTimeout(ready,12000);
+}
+async function route(first){
+  const g=G.find(g=>g.src&&'#play='+g.id===location.hash);if(g===on)return;const was=on;on=g;
+  const cover=$('load').children[1],name=(e,v)=>{if(e)e.style.viewTransitionName=v};
+  document.title=g?g.name+' | Overtime Games':document.querySelector('meta[property="og:title"]').content+' | Free Browser Games and Cold Entry Online';
+  const pic=(g||was)?.img,seen=pic&&!pic.closest('[hidden]')&&pic.getBoundingClientRect().height>0;
+  if(g){
+    store.set('recent',[g.id,...(store.get('recent')||[]).filter(i=>i!==g.id)].slice(0,8));$('pt').textContent=g.name;$('tab').href=location.href;
+    if(seen)name(pic,'cover');
+    const go=()=>{name(pic,'');name(cover,'cover');$('home').inert=true;$('home').style.visibility='hidden';document.body.classList.add('locked');$('play').hidden=false;load(g)};
+    if(first===true)go();else await morph(go);name(cover,'');
+  }else{
+    run++;clearTimeout(timer);
+    await morph(()=>{$('stage').querySelector('iframe')?.remove();$('play').hidden=true;$('home').inert=false;$('home').style.visibility='';document.body.classList.remove('locked');recent()});
+    if(document.fullscreenElement)document.exitFullscreen();was?.c.focus({preventScroll:true});
+  }
+}
+$('back').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route()};
+$('reload').onclick=()=>load(on);
+$('full').onclick=async()=>{try{await $('play').requestFullscreen();$('stage').querySelector('iframe').focus()}catch{window.open(location.href,'_blank','noopener')}};
 addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(!$('play').hidden)return;
-  if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus();return}
-  const t=[...document.querySelectorAll('.t')],i=t.indexOf(document.activeElement);if(i<0){if(e.key==='ArrowDown'&&t[0]){e.preventDefault();t[0].focus()}return}
+addEventListener('resize',pill);document.fonts?.ready.then(pill);
+addEventListener('keydown',e=>{
+  if(!$('play').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement;
+  if(e.key==='/'&&a!==$('q')){e.preventDefault();$('q').focus();return}
+  if(a===$('q'))return;
+  const t=G.filter(g=>!g.c.hidden).map(g=>g.c),i=t.indexOf(a);
+  if(i<0){if(scrollY<innerHeight*.5&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))step(e.key==='ArrowRight'?1:-1);return}
   const cols=getComputedStyle($('grid')).gridTemplateColumns.split(' ').length,d={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];if(d&&t[i+d]){e.preventDefault();t[i+d].focus()}});
-draw();show(GAMES[0]);route();
+hold(held);show(star[0]);recent();pill();route(true);
+}
 </script>
 </body>
 </html>
